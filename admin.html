@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin Dashboard | Success Mates</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="icon" href="assets/SM_logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="admin-body">
+    <main class="admin-page">
+      <section class="admin-login-card" data-login-panel>
+        <a class="brand admin-brand" href="index.html">
+          <img src="assets/SM_logo.png" alt="Success Mates logo" />
+          <span>Success Mates</span>
+        </a>
+        <p class="eyebrow">Admin Login</p>
+        <h1>Enrollment Dashboard</h1>
+        <form id="adminLoginForm" class="admin-login-form">
+          <label>
+            Username
+            <input type="text" name="username" autocomplete="username" placeholder="Admin@sm" required />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" autocomplete="current-password" placeholder="Password" required />
+          </label>
+          <button class="btn btn-primary" type="submit">
+            <i class="fa-solid fa-lock-open" aria-hidden="true"></i>
+            Login
+          </button>
+          <p class="form-status" id="loginStatus" role="status"></p>
+        </form>
+      </section>
+
+      <section class="dashboard" data-dashboard hidden>
+        <div class="dashboard-top">
+          <div>
+            <a class="brand admin-brand" href="index.html">
+              <img src="assets/SM_logo.png" alt="Success Mates logo" />
+              <span>Success Mates</span>
+            </a>
+            <p class="eyebrow">Admin Dashboard</p>
+            <h1>Student Enrollments</h1>
+          </div>
+          <button class="btn btn-secondary" type="button" id="logoutBtn">
+            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+            Logout
+          </button>
+        </div>
+
+        <div class="dashboard-stats">
+          <article>
+            <span id="totalStudents">0</span>
+            <p>Total Enrolled</p>
+          </article>
+          <article>
+            <span id="latestCourse">-</span>
+            <p>Latest Course</p>
+          </article>
+          <article>
+            <span id="todayCount">0</span>
+            <p>Today</p>
+          </article>
+        </div>
+
+        <div class="dashboard-tools">
+          <label class="search-box">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" id="searchInput" placeholder="Search by name, phone, course, or address" />
+          </label>
+          <button class="btn btn-secondary" type="button" id="exportBtn">
+            <i class="fa-solid fa-file-export" aria-hidden="true"></i>
+            Export CSV
+          </button>
+          <button class="btn btn-danger" type="button" id="clearBtn">
+            <i class="fa-solid fa-trash" aria-hidden="true"></i>
+            Clear All
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Phone</th>
+                <th>Course Preferred</th>
+                <th>Address</th>
+                <th>Submitted</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState">
+            <i class="fa-solid fa-user-graduate" aria-hidden="true"></i>
+            <p>No enrollments yet.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
